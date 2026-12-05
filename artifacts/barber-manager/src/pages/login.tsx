@@ -5,6 +5,8 @@ import CaptchaChallenge, { captchaRequired } from '@/auth/captcha';
 import { isAuthRateLimitError, useAuthRateLimit } from '@/auth/rate-limit';
 import { toast } from 'sonner';
 import { BrandMark } from '@/components/BrandMark';
+import { SpotlightCard } from '@/components/SpotlightCard';
+import { SmoothWavyBackground } from '@/components/SmoothWavyBackground';
 
 export default function Login() {
   const [, setLocation] = useLocation();
@@ -73,10 +75,11 @@ export default function Login() {
 
   return (
     <div className="relative flex min-h-[100dvh] items-center justify-center overflow-hidden bg-brand-bg px-4 py-8">
+      <SmoothWavyBackground />
       {/* Background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-gold/5 rounded-full blur-[100px] pointer-events-none" />
+      <div className="pointer-events-none absolute top-1/2 left-1/2 z-[1] h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-gold/5 blur-[100px]" />
 
-      <div className="w-full max-w-md bg-brand-surface border border-brand-border rounded-2xl shadow-2xl overflow-hidden flex flex-col relative z-10">
+      <SpotlightCard className="w-full max-w-md bg-brand-surface border border-brand-border rounded-2xl shadow-2xl flex flex-col relative z-10">
         <div className="border-b border-brand-border bg-brand-bg/30 p-5 text-center sm:p-8">
           <BrandMark className="mx-auto mb-5 h-16 w-16" />
           <h1 className="text-2xl font-bold text-foreground">Beauty Manager</h1>
@@ -155,7 +158,7 @@ export default function Login() {
             )}
           </p>
         </div>
-      </div>
+      </SpotlightCard>
     </div>
   );
 }
