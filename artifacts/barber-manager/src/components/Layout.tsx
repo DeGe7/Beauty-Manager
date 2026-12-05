@@ -8,6 +8,7 @@ import type { UserSession } from '@/auth/types';
 import NoAccess from '@/pages/no-access';
 import { useTheme } from '@/components/theme-provider';
 import { BrandMark } from '@/components/BrandMark';
+import { InteractiveDotsBackground } from '@/components/InteractiveDotsBackground';
 import { toast } from 'sonner';
 import {
   BadgeDollarSign,
@@ -258,9 +259,10 @@ export function Layout({ children }: LayoutProps) {
   );
 
   return (
-    <div className="min-h-[100dvh] flex bg-brand-bg text-foreground overflow-hidden font-sans">
+    <div className="relative isolate min-h-[100dvh] flex bg-brand-bg text-foreground overflow-hidden font-sans">
+      <InteractiveDotsBackground />
       {/* Desktop Sidebar */}
-      <aside className={`hidden md:flex flex-col ${sidebarCollapsed ? 'w-[76px]' : 'w-[280px]'} border-r border-brand-border shrink-0 z-20 shadow-xl transition-[width] duration-200`}>
+      <aside className={`relative z-20 hidden md:flex flex-col ${sidebarCollapsed ? 'w-[76px]' : 'w-[280px]'} border-r border-brand-border shrink-0 shadow-xl transition-[width] duration-200`}>
         <SidebarContent collapsed={sidebarCollapsed} />
       </aside>
 
@@ -286,7 +288,7 @@ export function Layout({ children }: LayoutProps) {
       )}
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col min-w-0 h-[100dvh] relative bg-brand-bg">
+      <main className="bm-app-main relative z-10 flex-1 flex flex-col min-w-0 h-[100dvh] bg-transparent">
         {/* Topbar */}
         <header className="sticky top-0 z-10 flex h-[60px] shrink-0 items-center justify-between border-b border-brand-border bg-brand-bg/90 px-3 backdrop-blur-md md:h-[72px] md:px-8">
           <div className="flex min-w-0 items-center gap-2 md:gap-4">
@@ -374,7 +376,7 @@ export function Layout({ children }: LayoutProps) {
         </header>
 
         {/* Page Content */}
-         <div className="relative flex-1 overflow-y-auto overscroll-y-contain pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-0">
+         <div className="bm-app-content relative flex-1 overflow-y-auto overscroll-y-contain pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-0">
           {viewAsProfile && (
             <div className="mx-4 mt-4 rounded-lg border border-brand-gold/40 bg-brand-gold/10 px-4 py-3 text-sm text-brand-gold md:mx-8">
               <span className="font-semibold">Visualizando como {selectedPreviewRole?.label ?? getRoleLabel(viewAsProfile.role)}</span>

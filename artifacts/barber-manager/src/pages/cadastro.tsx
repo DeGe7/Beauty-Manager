@@ -7,6 +7,8 @@ import { CircleAlert, Mail } from 'lucide-react';
 import { toast } from 'sonner';
 import { api, type PublicInvitationInfo } from '@/data/api';
 import { BrandMark } from '@/components/BrandMark';
+import { SpotlightCard } from '@/components/SpotlightCard';
+import { SmoothWavyBackground } from '@/components/SmoothWavyBackground';
 
 export default function Cadastro() {
   const [, setLocation] = useLocation();
@@ -135,8 +137,9 @@ export default function Cadastro() {
 
   return (
     <div className="relative flex min-h-[100dvh] items-center justify-center overflow-hidden bg-brand-bg px-4 py-8">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-gold/5 rounded-full blur-[100px] pointer-events-none" />
-      <div className="w-full max-w-md bg-brand-surface border border-brand-border rounded-2xl shadow-2xl overflow-hidden relative z-10">
+      <SmoothWavyBackground />
+      <div className="pointer-events-none absolute top-1/2 left-1/2 z-[1] h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-gold/5 blur-[100px]" />
+      <SpotlightCard className="w-full max-w-md bg-brand-surface border border-brand-border rounded-2xl shadow-2xl relative z-10">
         <div className="border-b border-brand-border bg-brand-bg/30 p-5 text-center sm:p-8">
           <BrandMark className="mx-auto mb-5 h-16 w-16" />
           <h1 className="text-2xl font-bold text-foreground">{inviteToken ? 'Criar sua conta' : 'Criar conta do salão'}</h1>
@@ -168,7 +171,7 @@ export default function Cadastro() {
           <button type="submit" disabled={loading || isCoolingDown} className="w-full bg-brand-gold text-brand-bg font-bold py-3 px-4 rounded-lg hover:bg-brand-gold/90 transition-all disabled:opacity-50">{loading ? 'Cadastrando...' : isCoolingDown ? `Aguarde ${remainingSeconds}s` : 'Cadastrar'}</button>
           <p className="text-center text-sm text-muted-foreground pt-2">Já tem uma conta? <Link href={loginHref} className="text-brand-gold hover:underline">Entrar</Link></p>
         </form>
-      </div>
+      </SpotlightCard>
     </div>
   );
 }
